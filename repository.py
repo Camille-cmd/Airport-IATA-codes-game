@@ -7,6 +7,7 @@ class Airport:
     iata: str
     name: str
     type: str
+    wikipedia_link: str
 
 
 class AirportRepository:
@@ -25,6 +26,7 @@ class AirportRepository:
                 iata=a["iata"],
                 name=a["airport"],
                 type=a["type"],
+                wikipedia_link=a["wikipedia"],
             )
             for a in data
         ]

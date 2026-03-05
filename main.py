@@ -46,4 +46,4 @@ while not game_over:
 
     ui.show_score(game.score)
 
-    ui.show_wikipedia(airport.name)
+    ui.show_wikipedia(airport.wikipedia_link, airport.name)

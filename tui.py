@@ -89,20 +89,27 @@ class GameTUI:
     def show_score(self, score: int) -> None:
         console.print(f"[cyan]Score:[/cyan] {score}")
 
-    def show_wikipedia(self, airport_name: str) -> None:
+    def show_wikipedia(self, wikipedia_link: str, airport_name: str) -> None:
         """
         Show a nice wikipedia note
-
-        NOTE: the wikipedia link is a data available in the JSON file
-        However, two reasons for not using it:
-            - it might be missing sometimes
-            - And to get the summary, it is way easier to get it through the wikipedia api
         """
-        wiki_page = wiki_wiki.page(airport_name)
-        panel_text = f"[bold blue]Learn more:[/bold blue] {wiki_page.fullurl}"
+        if wikipedia_link:
+            # The wikipedia link can not be used as is with the wikipedia API
+            # We need to extract the page title
+            wiki_page_title = wikipedia_link.split("/")[-1]
+        else:
+            # If no wikipedia link available, try to fallback on airport name
+            wiki_page_title = airport_name
 
-        if wiki_page:
-            panel_text += f"\n\n{wiki_page.summary.split('\n')[0]}"  # first paragraph
+        wiki_page = wiki_wiki.page(wiki_page_title)
+        if not wiki_page.exists():
+            console.print(
+                Panel("No wikipedia data available", title="", style="bright_magenta")
+            )
+            return
+
+        panel_text = f"[bold blue]Learn more:[/bold blue] {wiki_page.fullurl}"
+        panel_text += f"\n\n{wiki_page.summary.split('\n')[0]}"  # first paragraph
         console.print(
             Panel(panel_text, title=f"{wiki_page.title}", style="bright_magenta")
         )

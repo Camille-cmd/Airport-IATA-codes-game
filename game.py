@@ -30,7 +30,8 @@ class Game:
         self.current: Airport
 
     def next_airport(self) -> Airport:
-        self.current = random.choice(self.airports)
+        # self.current = random.choice(self.airports)
+        self.current = [a for a in self.airports if a.iata == "GBE"][0]
         return self.current
 
     def check_answer(self, answer: str) -> bool:
